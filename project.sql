@@ -41,3 +41,37 @@ INSERT INTO enrollments VALUES
 
 ---viewing the departments table---
 SELECT * FROM departments;
+
+-----viewing the students table-----
+SELECT * FROM students;
+
+-----viewing the courses table-----
+SELECT * FROM courses;
+
+-----viewing the enrollment table-----
+SELECT * FROM enrollments;
+
+---inserting a new department called acturial science---
+INSERT INTO departments VALUES(5,'Acturial Science');
+
+----insert a new student called George under the department Acturial Science---
+INSERT INTO students VALUES(107,'George',5,'george@gmail.com');
+
+---insert an enrollment for George in Calculus 2---
+INSERT INTO enrollments VALUES (8,107,201,60);
+
+---display students whose email is NULL---
+SELECT * FROM students WHERE email IS NULL;
+
+---display students id(s_id) whose marks are geater than 60---
+SELECT s_id,marks FROM enrollments WHERE marks>60;
+
+---change George's email address---
+UPDATE students SET email = 'geo@gmail.com' WHERE s_id = 107;
+
+---delete George's enrollment---
+DELETE FROM enrollments WHERE e_id = 8;
+
+---increase the marks of the students taking Calculus 2 by 5---
+UPDATE enrollments SET marks = marks+5 WHERE c_id = 201;
+
